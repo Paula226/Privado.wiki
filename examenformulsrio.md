@@ -1,141 +1,3 @@
-
-¡Perfecto! Vamos a formular un **problema largo**, analizarlo paso a paso, y extraer soluciones en código con explicaciones detalladas. El problema involucrará **manejo de listas, funciones puras, manejo de errores con `Try` y `Option`**, y cálculos útiles.
-
----
-
-## **Problema: Gestión de notas y manejo de datos en un grupo de estudiantes**
-
-Un grupo de estudiantes está inscrito en un curso, y se nos proporciona una lista de estudiantes con su apellido, nombre, y nota final. Se necesita desarrollar un programa en Scala que realice las siguientes tareas:
-
-1. **Promedio del grupo:** Calcular la nota promedio de todo el grupo.
-2. **Nota más alta:** Determinar cuál fue la nota más alta y qué estudiante la obtuvo.
-3. **Estudiantes bajo el promedio:** Identificar cuántos estudiantes están por debajo del promedio.
-4. **Estudiantes con nota menor a 7:** Obtener los nombres de los estudiantes con notas menores a 7 y el porcentaje que representan del grupo.
-5. **Búsqueda segura de notas:** Crear una función que permita buscar la nota de un estudiante dado su apellido y nombre, y devuelva el resultado como un `Option[Double]` (o `None` si no existe).
-6. **Gestión de errores:** Incluir una función para calcular de forma segura raíces cuadradas de notas usando `Try`, indicando un error si se intenta calcular la raíz de un número negativo.
-
----
-
-## **Implementación**
-
-### **Lista de estudiantes y cálculos básicos**
-
-Primero, declaramos nuestra lista de estudiantes y realizamos los cálculos básicos requeridos.
-
-#### Código:
-```scala
-val estudiantes = List(
-  ("Alvarado", "Pablo", 9.0),
-  ("Arciniegas", "Elizabeth", 7.2),
-  ("Gomez", "Luis", 5.8),
-  ("Perez", "Maria", 6.9)
-)
-
-// 1. Calcular el promedio del grupo
-val promedio = estudiantes.map(_._3).sum / estudiantes.length
-
-// 2. Determinar la nota más alta y el estudiante correspondiente
-val notaMaxima = estudiantes.maxBy(_._3) // Devuelve la tupla completa con la mayor nota
-
-// 3. Contar estudiantes bajo el promedio
-val estudiantesBajoPromedio = estudiantes.filter(_._3 < promedio).length
-
-// 4. Identificar estudiantes con nota < 7 y su porcentaje
-val estudiantesMenor7 = estudiantes.filter(_._3 < 7.0).map(e => s"${e._1} ${e._2}")
-val porcentajeMenor7 = (estudiantesMenor7.length.toDouble / estudiantes.length) * 100
-
-println(s"Promedio del grupo: $promedio")
-println(s"Nota más alta: ${notaMaxima._3} (${notaMaxima._1} ${notaMaxima._2})")
-println(s"Estudiantes bajo el promedio: $estudiantesBajoPromedio")
-println(s"Estudiantes con nota < 7: ${estudiantesMenor7.mkString(", ")}")
-println(s"Porcentaje de estudiantes con nota < 7: $porcentajeMenor7%")
-```
-
----
-
-### **Búsqueda segura de notas**
-
-Ahora, creamos una función para buscar de manera segura la nota de un estudiante. Si no se encuentra el estudiante, devolvemos `None`.
-
-#### Código:
-```scala
-def buscarNota(apellido: String, nombre: String): Option[Double] = {
-  estudiantes.find(e => e._1 == apellido && e._2 == nombre).map(_._3)
-}
-
-// Ejemplo de uso
-println(buscarNota("Alvarado", "Pablo")) // Some(9.0)
-println(buscarNota("Garcia", "Juan"))    // None
-```
-
----
-
-### **Gestión de errores con `Try`**
-
-Para manejar errores, creamos una función que calcule la raíz cuadrada de una nota de forma segura. Si la nota es negativa, devuelve un error.
-
-#### Código:
-```scala
-import scala.util.{Try, Success, Failure}
-
-def safeSqrt(x: Double): Try[Double] = {
-  if (x < 0) Failure(new IllegalArgumentException("No se puede calcular la raíz cuadrada de un número negativo"))
-  else Success(math.sqrt(x))
-}
-
-// Ejemplo de uso
-safeSqrt(16) match {
-  case Success(v) => println(s"Raíz cuadrada: $v")
-  case Failure(e) => println(s"Error: ${e.getMessage}")
-}
-
-safeSqrt(-9) match {
-  case Success(v) => println(s"Raíz cuadrada: $v")
-  case Failure(e) => println(s"Error: ${e.getMessage}")
-}
-```
-
----
-
-## **Explicación del código**
-
-### **Parte 1: Cálculos básicos**
-1. **Promedio del grupo:**
-   - Usamos `map(_._3)` para extraer las notas (`_._3` accede al tercer elemento de cada tupla).
-   - Luego sumamos las notas con `.sum` y dividimos entre el número total de estudiantes.
-
-2. **Nota más alta:**
-   - `maxBy(_._3)` encuentra la tupla con la mayor nota.
-
-3. **Estudiantes bajo el promedio:**
-   - `filter(_._3 < promedio)` filtra a los estudiantes con notas menores al promedio.
-   - `length` cuenta el total de elementos en esta lista.
-
-4. **Estudiantes con nota < 7:**
-   - `filter(_._3 < 7.0)` selecciona los estudiantes con notas menores a 7.
-   - `map(e => s"${e._1} ${e._2}")` transforma las tuplas en cadenas con nombres completos.
-
----
-
-### **Parte 2: Búsqueda segura**
-- Usamos `find` para buscar al estudiante con un apellido y nombre específicos.
-- Si lo encontramos, aplicamos `map(_._3)` para extraer su nota.
-- Si no lo encontramos, devolvemos `None`.
-
----
-
-### **Parte 3: Gestión de errores con `Try`**
-- Creamos una función `safeSqrt` que devuelve un `Try[Double]`:
-  - Si el número es negativo, devolvemos un `Failure`.
-  - Si es positivo, devolvemos un `Success` con la raíz cuadrada.
-- Usamos `match` para manejar las posibles salidas (`Success` o `Failure`).
-
----
-
-## **Conclusión**
-Este ejercicio demuestra cómo trabajar con datos estructurados, manejar errores de forma segura, y usar funciones como `Option`, `Try`, y operaciones sobre listas en Scala. Practica modificando los datos y funciones para dominar estos conceptos antes del examen.
-
-¿Necesitas más ayuda o ejemplos adicionales? 😊
 ¡Claro! Vamos a analizar cada ejercicio detalladamente para explicar **cada parte del código** y **su propósito**. Esto te ayudará a entender para qué sirve cada "cosita" en Scala.
 
 ---
@@ -298,5 +160,96 @@ println(f"Promedio: $promedio%.2f") // Promedio: 8.23
    - Imprime el promedio con dos decimales (`%.2f`).
 
 ---
+¡Claro! Vamos a desglosar este código paso a paso para entender exactamente cómo funciona. El propósito principal del código es **convertir temperaturas de Fahrenheit a Celsius**, pero también maneja valores no válidos (temperaturas inferiores al cero absoluto).
 
-¿Quieres que desarrolle más ejercicios o enfoque en algún tema en particular? 😊
+---
+
+### **Código**
+```scala
+//1._Convertir Fahrenheit a Celsius
+def convertirCelsius(fahrenheit: Double): Option[Double] = {
+  if (fahrenheit < -459.67) None
+  else Some((fahrenheit - 32) * 5 / 9)
+}
+
+println(convertirCelsius(-500))  // Resultado esperado: None
+println(convertirCelsius(499.58)) // Resultado esperado: Some(259.766...)
+```
+
+---
+
+### **Desglose por partes**
+
+#### **1. Definición de la función**
+```scala
+def convertirCelsius(fahrenheit: Double): Option[Double] = {
+```
+
+- **`def convertirCelsius`**: Define una función llamada `convertirCelsius`.
+- **`fahrenheit: Double`**: Recibe como parámetro un número decimal (`Double`) que representa la temperatura en Fahrenheit.
+- **`Option[Double]`**: La función devuelve un resultado opcional:
+  - `Some(valor)`: Si la temperatura es válida, devuelve el resultado de la conversión.
+  - `None`: Si la temperatura es inválida (menor al límite físico del cero absoluto, -459.67°F).
+
+---
+
+#### **2. Validación del parámetro**
+```scala
+if (fahrenheit < -459.67) None
+```
+
+- **`fahrenheit < -459.67`**:
+  - El cero absoluto es -459.67°F, por lo que cualquier valor menor no tiene sentido físico.
+  - Si la temperatura es menor a este valor, la función devuelve `None`, indicando que el valor es inválido.
+
+---
+
+#### **3. Cálculo de la conversión**
+```scala
+else Some((fahrenheit - 32) * 5 / 9)
+```
+
+- **`fahrenheit - 32`**: Convierte la temperatura Fahrenheit al equivalente "relativo" en Celsius (el punto de congelación del agua en Fahrenheit es 32).
+- **`* 5 / 9`**: Aplica la fórmula para ajustar la escala de Fahrenheit a Celsius.
+- **`Some(...)`**: Si el valor de Fahrenheit es válido, devuelve el resultado envuelto en un `Some` para indicar éxito.
+
+---
+
+#### **4. Uso de la función**
+```scala
+println(convertirCelsius(-500))  // Resultado esperado: None
+println(convertirCelsius(499.58)) // Resultado esperado: Some(259.766...)
+```
+
+1. **`convertirCelsius(-500)`**:
+   - Como `-500 < -459.67`, la función devuelve `None`.
+   - Esto indica que el valor de entrada no es válido.
+
+2. **`convertirCelsius(499.58)`**:
+   - Se evalúa la fórmula:  
+     \[
+     \text{Celsius} = (499.58 - 32) \times \frac{5}{9} \approx 259.766...
+     \]
+   - La función devuelve `Some(259.766...)`, indicando que la conversión fue exitosa.
+
+---
+
+### **¿Por qué usar `Option`?**
+
+El uso de `Option` en esta función tiene varias ventajas:
+1. **Manejo seguro de valores inválidos**:
+   - En lugar de devolver un número inválido o lanzar una excepción, devuelve `None`, lo que permite manejar el error de manera funcional.
+2. **Compatibilidad con transformaciones funcionales**:
+   - Puedes encadenar operaciones como `map`, `flatMap`, etc., para procesar resultados sin tener que verificar explícitamente si son válidos o no.
+
+---
+
+### **¿Cómo usar esta función?**
+Si necesitas trabajar con el resultado, puedes usar un `match` o métodos como `getOrElse`:
+
+```scala
+val resultado = convertirCelsius(499.58)
+println(resultado.getOrElse("Valor inválido")) // Muestra 259.766... o "Valor inválido"
+```
+
+¿Te gustaría ver más ejemplos prácticos o agregar validaciones adicionales? 😊
