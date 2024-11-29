@@ -1,5 +1,97 @@
 ¡Claro! Vamos a analizar cada ejercicio detalladamente para explicar **cada parte del código** y **su propósito**. Esto te ayudará a entender para qué sirve cada "cosita" en Scala.
+¡Claro! Vamos a desglosar este código paso a paso para entender exactamente cómo funciona. El propósito principal del código es **convertir temperaturas de Fahrenheit a Celsius**, pero también maneja valores no válidos (temperaturas inferiores al cero absoluto).
 
+---
+
+### **Código**
+```scala
+//1._Convertir Fahrenheit a Celsius
+def convertirCelsius(fahrenheit: Double): Option[Double] = {
+  if (fahrenheit < -459.67) None
+  else Some((fahrenheit - 32) * 5 / 9)
+}
+
+println(convertirCelsius(-500))  // Resultado esperado: None
+println(convertirCelsius(499.58)) // Resultado esperado: Some(259.766...)
+```
+
+---
+
+### **Desglose por partes**
+
+#### **1. Definición de la función**
+```scala
+def convertirCelsius(fahrenheit: Double): Option[Double] = {
+```
+
+- **`def convertirCelsius`**: Define una función llamada `convertirCelsius`.
+- **`fahrenheit: Double`**: Recibe como parámetro un número decimal (`Double`) que representa la temperatura en Fahrenheit.
+- **`Option[Double]`**: La función devuelve un resultado opcional:
+  - `Some(valor)`: Si la temperatura es válida, devuelve el resultado de la conversión.
+  - `None`: Si la temperatura es inválida (menor al límite físico del cero absoluto, -459.67°F).
+
+---
+
+#### **2. Validación del parámetro**
+```scala
+if (fahrenheit < -459.67) None
+```
+
+- **`fahrenheit < -459.67`**:
+  - El cero absoluto es -459.67°F, por lo que cualquier valor menor no tiene sentido físico.
+  - Si la temperatura es menor a este valor, la función devuelve `None`, indicando que el valor es inválido.
+
+---
+
+#### **3. Cálculo de la conversión**
+```scala
+else Some((fahrenheit - 32) * 5 / 9)
+```
+
+- **`fahrenheit - 32`**: Convierte la temperatura Fahrenheit al equivalente "relativo" en Celsius (el punto de congelación del agua en Fahrenheit es 32).
+- **`* 5 / 9`**: Aplica la fórmula para ajustar la escala de Fahrenheit a Celsius.
+- **`Some(...)`**: Si el valor de Fahrenheit es válido, devuelve el resultado envuelto en un `Some` para indicar éxito.
+
+---
+
+#### **4. Uso de la función**
+```scala
+println(convertirCelsius(-500))  // Resultado esperado: None
+println(convertirCelsius(499.58)) // Resultado esperado: Some(259.766...)
+```
+
+1. **`convertirCelsius(-500)`**:
+   - Como `-500 < -459.67`, la función devuelve `None`.
+   - Esto indica que el valor de entrada no es válido.
+
+2. **`convertirCelsius(499.58)`**:
+   - Se evalúa la fórmula:  
+     \[
+     \text{Celsius} = (499.58 - 32) \times \frac{5}{9} \approx 259.766...
+     \]
+   - La función devuelve `Some(259.766...)`, indicando que la conversión fue exitosa.
+
+---
+
+### **¿Por qué usar `Option`?**
+
+El uso de `Option` en esta función tiene varias ventajas:
+1. **Manejo seguro de valores inválidos**:
+   - En lugar de devolver un número inválido o lanzar una excepción, devuelve `None`, lo que permite manejar el error de manera funcional.
+2. **Compatibilidad con transformaciones funcionales**:
+   - Puedes encadenar operaciones como `map`, `flatMap`, etc., para procesar resultados sin tener que verificar explícitamente si son válidos o no.
+
+---
+
+### **¿Cómo usar esta función?**
+Si necesitas trabajar con el resultado, puedes usar un `match` o métodos como `getOrElse`:
+
+```scala
+val resultado = convertirCelsius(499.58)
+println(resultado.getOrElse("Valor inválido")) // Muestra 259.766... o "Valor inválido"
+```
+
+¿Te gustaría ver más ejemplos prácticos o agregar validaciones adicionales? 😊
 ---
 
 ## **Ejercicio 1: Uso práctico de `Option`**
